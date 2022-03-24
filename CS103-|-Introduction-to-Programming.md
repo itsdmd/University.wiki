@@ -38,7 +38,7 @@ void ArrayRemover(ARRAY &inp, int &size, int pos) {
 }
 ```
 
-## 🧮 Sort
+## 📊 Sort
 Using bubble sort algorithm
 ```c++
 void ArraySorter(ARRAY inp, int size_in, char mode, ARRAY &outp, int &size_out) {
