@@ -1,6 +1,6 @@
-# Linked list
+# ⛓️ Linked list
 
-## Node struct
+## ⭕ Node struct
 ```c++
 template <typename T>
 struct NODE {
@@ -10,7 +10,7 @@ struct NODE {
 };
 ```
 
-## Create node
+## ✨ Create node
 Initialize a new node
 ```c++
 template <typename T>
@@ -22,7 +22,7 @@ NODE* createNode(T inp) {
 }
 ```
 
-## Add node after
+## ➕ Add node after
 Add a node after `pTarget` node
 ```c++
 template <typename T>
@@ -34,7 +34,7 @@ void addNodeAfter(NODE* &pTarget, T key) {
 }
 ```
 
-## Delete node after
+## ➖ Delete node after
 Delete the node after `pTarget` node
 ```c++
 void delNodeAfter(NODE* &pTarget) {
@@ -48,9 +48,9 @@ void delNodeAfter(NODE* &pTarget) {
 
 ---
 
-# Binary Search Tree
+# 🌱 Binary Search Tree
 
-## Insert node
+## ➕ Insert node
 ```c++
 template <typename T>
 bool insertNode(Node*& pRoot, T key) {
@@ -72,7 +72,7 @@ bool insertNode(Node*& pRoot, T key) {
 }
 ```
 
-## Delete node
+## ➖ Delete node
 ```c++
 template <typename T>
 void deleteNode(NODE* &pRoot, T key) {
@@ -113,7 +113,7 @@ void deleteNode(NODE* &pRoot, T key) {
 }
 ```
 
-## Find node
+## 🔎 Find node
 ```c++
 template <typename T>
 NODE* findNode(NODE *pRoot, T key) {
@@ -124,7 +124,7 @@ NODE* findNode(NODE *pRoot, T key) {
 }
 ```
 
-## Rotate tree
+## 🔄 Rotate tree
 ```c++
 void rotateLeft(NODE* &pivot) {
 	NODE *target = pivot->pRight;
@@ -135,7 +135,7 @@ void rotateLeft(NODE* &pivot) {
 }
 ```
 
-## Tree height
+## 📏 Tree height
 ```c++
 int treeHeight(NODE* pRoot) {
 	if (pRoot == NULL) return 0;
@@ -143,7 +143,7 @@ int treeHeight(NODE* pRoot) {
 }
 ```
 
-## Tree traverse
+## 👟 Tree traverse
 For in- and post-order, shift the `cout` line
 ```c++
 // Pre-order
