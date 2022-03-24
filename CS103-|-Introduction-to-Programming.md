@@ -81,7 +81,7 @@ void ArraySorter(ARRAY inp, int size_in, char mode, ARRAY &outp, int &size_out) 
 }
 ```
 ---
-# Miscellaneous
+# ➕ Miscellaneous
 
 ## ✅ Check prime number
 ```c++
