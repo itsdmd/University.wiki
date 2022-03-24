@@ -50,10 +50,12 @@ void delNodeAfter(NODE* &pTarget) {
 
 # 🌱 Binary Search Tree
 
-## ➕ Insert node
+## ⭕ Node
+
+### ➕ Add
 ```c++
 template <typename T>
-bool insertNode(Node*& pRoot, T key) {
+bool addNode(Node*& pRoot, T key) {
     if (pRoot == NULL) {
         Node *pNew= newNode(key);
         pRoot = pNew;
@@ -62,26 +64,26 @@ bool insertNode(Node*& pRoot, T key) {
     }
     
     if (key < pRoot->key)
-        return insertNode(pRoot->left, key);
+        return addNode(pRoot->left, key);
     
     else if (key > pRoot->key)
-        return insertNode(pRoot->right, key);
+        return addNode(pRoot->right, key);
     
     else
         return false;
 }
 ```
 
-## ➖ Delete node
+### ➖ Delete
 ```c++
 template <typename T>
-void deleteNode(NODE* &pRoot, T key) {
+void delNode(NODE* &pRoot, T key) {
     if (key < pRoot->key) {
-        deleteNode(pRoot->pLeft, key);
+        delNode(pRoot->pLeft, key);
     }
     
     else if (key > pRoot->key) {
-        deleteNode(pRoot->pRight, key);
+        delNode(pRoot->pRight, key);
     }
     
     else {
@@ -107,13 +109,13 @@ void deleteNode(NODE* &pRoot, T key) {
             }
             
             pRoot->key = pTemp->key;
-            deleteNode(pRoot->pRight, pTemp->key);
+            delNode(pRoot->pRight, pTemp->key);
         }
     }
 }
 ```
 
-## 🔎 Find node
+### 🔎 Find
 ```c++
 template <typename T>
 NODE* findNode(NODE *pRoot, T key) {
@@ -124,7 +126,9 @@ NODE* findNode(NODE *pRoot, T key) {
 }
 ```
 
-## 🔄 Rotate tree
+## 🌲 Tree
+
+### 🔄 Rotate
 ```c++
 void rotateLeft(NODE* &pivot) {
 	NODE *target = pivot->pRight;
@@ -135,7 +139,7 @@ void rotateLeft(NODE* &pivot) {
 }
 ```
 
-## 📏 Tree height
+### 📏 Height
 ```c++
 int treeHeight(NODE* pRoot) {
 	if (pRoot == NULL) return 0;
@@ -143,7 +147,7 @@ int treeHeight(NODE* pRoot) {
 }
 ```
 
-## 👟 Tree traverse
+### 👟 Traverse
 For in- and post-order, shift the `cout` line
 ```c++
 // Pre-order
