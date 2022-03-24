@@ -1,3 +1,5 @@
+### A collection of code snippets from coding-related courses
+
 # 📚 List of courses
 
 | Branch                                               	| Course code                                                  	| Course name                 	|
