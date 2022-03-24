@@ -1,5 +1,5 @@
-# Array
-## Initializer
+# 🗃️ Array
+## ✨ Initializer
 Create a new array with user's input
 ```c++
 void ArrayInit(ARRAY &inp, int &size) {
@@ -15,7 +15,7 @@ void ArrayInit(ARRAY &inp, int &size) {
 }
 ```
 
-## Insert
+## 📥 Insert
 Add a new element at a given position
 ```c++
 void ArrayInserter(ARRAY &inp, int &size, int val, int pos) {
@@ -27,7 +27,7 @@ void ArrayInserter(ARRAY &inp, int &size, int val, int pos) {
 }
 ```
 
-## Remove
+## 📤 Remove
 Add an element at a given position
 ```c++
 void ArrayRemover(ARRAY &inp, int &size, int pos) {
@@ -38,7 +38,7 @@ void ArrayRemover(ARRAY &inp, int &size, int pos) {
 }
 ```
 
-## Sort
+## 🧮 Sort
 Using bubble sort algorithm
 ```c++
 void ArraySorter(ARRAY inp, int size_in, char mode, ARRAY &outp, int &size_out) {
@@ -83,7 +83,7 @@ void ArraySorter(ARRAY inp, int size_in, char mode, ARRAY &outp, int &size_out) 
 ---
 # Miscellaneous
 
-## Check prime number
+## ✅ Check prime number
 ```c++
 template <typename T>
 bool IsPrime(T inp) {
@@ -103,7 +103,7 @@ bool IsPrime(T inp) {
 }
 ```
 
-## Matrix multiply
+## 🔢 Matrix multiply
 ```c++
 #define MAX_SIZE 200
 typedef int MATRIX[MAX_SIZE][MAX_SIZE];
@@ -134,7 +134,7 @@ void MatrixMultiplier(MATRIX inp_1, int x_1, int y_1,
 }
 ```
 
-## Reverse a number
+## 🔄 Reverse a number
 ```c++
 template <typename T>
 T ReverseNum(T inp) {
@@ -150,7 +150,7 @@ T ReverseNum(T inp) {
 }
 ```
 
-## Selection menu
+## 📜 Selection menu
 ```c++
 void menu()
 {
