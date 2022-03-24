@@ -200,7 +200,7 @@ void selectionSort(T a[], int n) {
                 min = j;
         }
         
-        swap1(a[i], a[min]);
+        swap(a[i], a[min]);
     }
 }
 ```
@@ -219,7 +219,7 @@ void heapify(T a[], int n, int m) {
     if (r < n && a[r] > a[max]) max = r;
 
     if(max != m) {
-        swap1(a[m], a[max]);
+        swap(a[m], a[max]);
         heapify(a, n, max);
     }
 }
@@ -230,7 +230,7 @@ void heapSort(T a[], int n) {
         heapify(a, n, i);
 
     for (int i = n - 1; i >= 0; i--) {
-        swap1(a[0], a[i]);
+        swap(a[0], a[i]);
         heapify(a, i, 0);
     }
 }
@@ -249,7 +249,7 @@ void quickSort(T a[], int l, int r) {
     if (l >= r) return;
     
     int pv = a[l],
-        count = 0;      // No. of to-be-swapped elements
+        count = 0;      // Number of to-be-swapped elements
     
     for (int i = l + 1; i <= r; i++) {
         if (a[i] <= pv)
@@ -317,8 +317,8 @@ void mergeSort(T a[], int n, int l, int r) {
     if (l >= r) return;
     
     int m = (l + r) / 2;
-    mergeSort(a, n, l, m);           // L
-    mergeSort(a, n, m + 1, r);       // R
+    mergeSort(a, n, l, m);           // Left sub-partition
+    mergeSort(a, n, m + 1, r);       // Right sub-partition
 
     merger(a, n, l, m, r);
 }
