@@ -159,7 +159,7 @@ void NLR(NODE* pRoot) {
 
 # 📊 Sort algorithms
 
-# 🐆 Speed
+## 🐆 Speed
 - Interchange Sort: &emsp;0.307814
 - Selection Sort: &emsp;&emsp; 0.112652
 - Heapsort: &emsp;&emsp;&emsp;&emsp;&nbsp; 0.002074
