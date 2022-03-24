@@ -160,11 +160,14 @@ void NLR(NODE* pRoot) {
 # 📊 Sort algorithms
 
 ## 🐆 Speed
-- Interchange Sort: &emsp;0.307814
-- Selection Sort: &emsp;&emsp; 0.112652
-- Heapsort: &emsp;&emsp;&emsp;&emsp;&nbsp; 0.002074
-- Quicksort: &emsp;&emsp;&emsp;&emsp; 0.001728
-- Merge Sort: &emsp;&emsp;&emsp;&nbsp; 0.001638
+
+**Sample**: 10.000 random integer numbers ranged from `-5000` to `11000`
+
+- **Interchange Sort**: &emsp;0.307814
+- **Selection Sort**: &emsp;&emsp; 0.112652
+- **Heapsort**: &emsp;&emsp;&emsp;&emsp;&nbsp; 0.002074
+- **Quicksort**: &emsp;&emsp;&emsp;&emsp; 0.001728
+- **Merge Sort**: &emsp;&emsp;&emsp;&nbsp; 0.001638
 
 ## 🔄🔄 Interchange sort
 Compare 2 neighbouring elements and swap them if needed.
