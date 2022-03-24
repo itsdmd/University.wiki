@@ -154,3 +154,169 @@ void NLR(NODE* pRoot) {
     NLR(pRoot->pRight);
 }
 ```
+
+---
+
+# 📊 Sort algorithms
+
+# 🐆 Speed
+- Interchange Sort: &emsp;0.307814
+- Selection Sort: &emsp;&emsp; 0.112652
+- Heapsort: &emsp;&emsp;&emsp;&emsp;&nbsp; 0.002074
+- Quicksort: &emsp;&emsp;&emsp;&emsp; 0.001728
+- Merge Sort: &emsp;&emsp;&emsp;&nbsp; 0.001638
+
+## 🔄🔄 Interchange sort
+Compare 2 neighbouring elements and swap them if needed.
+```c++
+template <typename T>
+void interchangeSort(T a[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (a[i] > a[j]) {
+                swap(a[i], a[j]);
+            }
+        }
+    }
+}
+```
+
+## 🔛🔄 Selection sort
+Find the smallest element in partition and swap them in front.
+
+[Visualized](https://upload.wikimedia.org/wikipedia/commons/9/94/Selection-Sort-Animation.gif).
+
+```c++
+template <typename T>
+void selectionSort(T a[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int min = i;
+        
+        for (int j = i + 1; j < n; j++) {
+            if (a[j] < a[min])
+                min = j;
+        }
+        
+        swap1(a[i], a[min]);
+    }
+}
+```
+
+## 👟🌱 Heapsort
+Use heap tree
+```c++
+template <typename T>
+void heapify(T a[], int n, int m) {
+    int l = 2 * m + 1;
+    int r = 2 * m + 2;
+
+    int max = m;
+
+    if (l < n && a[l] > a[max]) max = l;
+    if (r < n && a[r] > a[max]) max = r;
+
+    if(max != m) {
+        swap1(a[m], a[max]);
+        heapify(a, n, max);
+    }
+}
+
+template <typename T>
+void heapSort(T a[], int n) {
+    for (int i = n / 2 - 1; i >= 0; i--)
+        heapify(a, n, i);
+
+    for (int i = n - 1; i >= 0; i--) {
+        swap1(a[0], a[i]);
+        heapify(a, i, 0);
+    }
+}
+```
+
+## 📍🔛 Quicksort
+Pick a pivot (first or last of partition) and shift it until its neighbouring elements satisfied sorting condition. Repeat for sub-partitions until they have 1 element.
+
+[Visualized](https://en.wikipedia.org/wiki/File:Quicksort-diagram.svg) for tail pivot.
+
+```c++
+// Head position pivot
+
+template <typename T>
+void quickSort(T a[], int l, int r) {
+    if (l >= r) return;
+    
+    int pv = a[l],
+        count = 0;      // No. of to-be-swapped elements
+    
+    for (int i = l + 1; i <= r; i++) {
+        if (a[i] <= pv)
+            count++;
+    }
+    
+    // Init pivot index
+    int pv_idx = l + count;
+    swap(a[pv_idx], a[l]);
+    
+    
+    int i = l, j = r;
+
+    while (i < pv_idx && pv_idx < j) {
+        while (a[i] <= pv)
+            i++;
+
+        while (a[j] > pv) j--;
+
+        if (i < pv_idx && j > pv_idx)
+            swap(a[i++], a[j--]);
+    }
+ 
+    quickSort(a, l, pv_idx - 1);
+    quickSort(a, pv_idx + 1, r);
+}
+```
+
+## ✂️🩹 Merge sort
+Split partition into 2-element partitions and swap them if needed. Merge the sub-partitions into a new, sorted patition.
+
+[Visualized](https://en.wikipedia.org/wiki/File:Merge-sort-example-300px.gif).
+
+```c++
+template <typename T>
+void merger(T a[], int n, int l, int m, int r) {
+    T tmp_l[n],
+      tmp_r[n];
+    int x = 0,
+        y = 0;
+    
+    for (int i = l; i <= m; i++)
+        tmp_l[x++] = a[i];
+    for (int i = m + 1; i <= r; i++)
+        tmp_r[y++] = a[i];
+    
+    int i = 0,
+        j = 0,
+        k = l;
+    
+    while (i < x && j < y) {
+        if (tmp_l[i] <= tmp_r[j])
+            a[k++] = tmp_l[i++];
+        else
+            a[k++] = tmp_r[j++];
+    }
+    while (i < x)
+        a[k++] = tmp_l[i++];
+    while (j < y)
+        a[k++] = tmp_r[j++];
+}
+
+template <typename T>
+void mergeSort(T a[], int n, int l, int r) {
+    if (l >= r) return;
+    
+    int m = (l + r) / 2;
+    mergeSort(a, n, l, m);           // L
+    mergeSort(a, n, m + 1, r);       // R
+
+    merger(a, n, l, m, r);
+}
+```
