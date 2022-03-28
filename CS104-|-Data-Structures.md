@@ -165,7 +165,7 @@ void NLR(NODE* pRoot) {
 
 ## 🐆 Speed
 
-**Sample**: 10.000 random integer numbers ranged from `-5000` to `11000`
+**Sample**: 10.000 random integer numbers ranged from `-5000` to `11000`. Use the same array for every test.
 
 - **Interchange Sort**: &emsp;0.307814
 - **Selection Sort**: &emsp;&emsp; 0.112652
