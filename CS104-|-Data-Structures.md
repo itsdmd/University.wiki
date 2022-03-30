@@ -327,3 +327,170 @@ void mergeSort(T a[], int n, int l, int r) {
     merger(a, n, l, m, r);
 }
 ```
+
+# 🌐 Minimum Spanning Tree
+
+## 🧱 Structs
+```c++
+#define MAX_VERTEX 100
+#define MAX_EDGE 100
+#define INT_MAX 2147483647
+
+struct Graph {
+    int NumOfVertex;
+    int Data[MAX_VERTEX][MAX_VERTEX];
+};
+
+struct Edge {
+    int x, y, w;
+};
+```
+
+## 🔎 Prim
+Find the edge with smallest weight that has one visited vertex and one un-visited vertex
+
+```c++
+void prim(Graph g){
+    #define VERTICES g.NumOfVertex
+    
+    int n_ST = 0;
+    Edge ST[MAX_EDGE];
+    
+    bool visited[VERTICES];
+    
+    for (int i = 0; i < VERTICES; i++) {
+        visited[i] = false;
+    }
+    
+    visited[0] = true;
+    
+    
+    while (n_ST < VERTICES - 1) {
+        int min = INT_MAX;
+        int vtx_i = 0;                  //Visited
+        int vtx_j = 0;                  //Un-visited
+        
+        //Check all visited vertices that connect to un-visited vertices
+        for (int i = 0; i < VERTICES; i++) {
+            if (visited[i]) {
+                for (int j = 0; j < VERTICES; j++) {
+                    if (visited[j] == false && g.Data[i][j] < min && g.Data[i][j] > 0) {
+                        min = g.Data[i][j];
+                        vtx_i = i;
+                        vtx_j = j;
+                    }
+                }
+            }
+        }
+        
+        ST[n_ST].x = vtx_i;
+        ST[n_ST].y = vtx_j;
+        ST[n_ST].w = min;
+        
+        n_ST++;
+        visited[vtx_j] = true;
+    }
+    
+    
+    std::cout << "[Prim] Minimum spanning tree:\n";
+    for (int i = 0; i < n_ST; i++) {
+        std::cout << ST[i].x + 1 << " " << ST[i].y + 1 << " " << ST[i].w << "\n";
+    }
+    
+    std::cout << "MST weight: " << totalWeight(ST, n_ST) << "\n";
+}
+```
+
+## 📊 Kruskal
+Sort all edges by weight in incrementing order. Add sorted edges sequentially so that they don't create a cycle within the MST.
+
+```c++
+void kruskalAlgorithm(Graph g) {
+    #define VERTICES g.NumOfVertex
+    
+    int n_ST = 0;
+    Edge ST[MAX_EDGE];
+    Edge graphEdges[MAX_EDGE];
+    
+    bool visited[VERTICES][VERTICES];
+    
+    for (int i = 0; i < VERTICES; i++) {
+        for (int j = 0; j < VERTICES; j++) {
+            visited[i][j] = 0;
+        }
+    }
+    
+    //Add all edges to graphEdges
+    int n = 0;
+    for (int i = 0; i < g.NumOfVertex; i++) {
+        for (int j = 0; j < g.NumOfVertex; j++) {
+            if (g.Data[i][j] > 0) {
+                graphEdges[n].x = i;
+                graphEdges[n].y = j;
+                graphEdges[n].w = g.Data[i][j];
+                n++;
+            }
+        }
+    }
+    
+    //Sort edges by weight, increment
+    for (int i = 0; i < (n - 1); i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (graphEdges[i].w > graphEdges[j].w) {
+                Edge temp = graphEdges[i];
+                graphEdges[i] = graphEdges[j];
+                graphEdges[j] = temp;
+            }
+        }
+    }
+    
+    
+    int edges = totalEdges(graphEdges, VERTICES);
+    for (int i = 0; i < edges*2; i++) {                             //edges*2 since each edge is added twice, (i,j) and (j,i)
+        if (n_ST >= g.NumOfVertex - 1) break;
+        
+        bool valid = true;
+        
+        if (graphEdges[i].w == 0) {
+            valid = false;
+        }
+        
+        else if (visited[graphEdges[i].x][graphEdges[i].y] == true) {
+            valid = false;
+        }
+        
+        else if (graphEdges[i].w == INT_MAX) {
+            valid = false;
+        }
+        
+        else {
+            //Check if graph create cycle (2 about-to-be-connected vertices connect to the same third vertice)
+            for (int j = 0; j < VERTICES; j++) {
+                if (visited[graphEdges[i].x][j] == visited[graphEdges[i].y][j] && visited[graphEdges[i].x][j] != 0) {
+                    valid = false;
+                    break;
+                }
+            }
+        }
+        
+        
+        if (valid) {
+            ST[n_ST].x = graphEdges[i].x;
+            ST[n_ST].y = graphEdges[i].y;
+            ST[n_ST].w = graphEdges[i].w;
+            n_ST++;
+            
+            visited[graphEdges[i].x][graphEdges[i].y] = true;
+            visited[graphEdges[i].y][graphEdges[i].x] = true;
+        }
+    }
+    
+    
+    std::cout << "[Kruskal] Minimum spanning tree:\n";
+    for (int i = 0; i < n_ST; i++) {
+        std::cout << ST[i].x + 1 << " " << ST[i].y + 1 << " " << ST[i].w << "\n";
+    }
+    
+    std::cout << "MST weight: " << totalWeight(ST, n_ST) << "\n";
+}
+```
