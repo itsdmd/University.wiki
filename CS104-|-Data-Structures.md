@@ -347,7 +347,10 @@ struct Edge {
 ```
 
 ## 🔎 Prim
-Find the edge with smallest weight that has one visited vertex and one un-visited vertex
+1. Go to each vertex sequentially
+2. Add the edge with smallest weight that connect to an un-visited vertex
+3. Mark current vertex as visited
+4. Loop until `n_ST = (VERTICES - 1)`
 
 ```c++
 void prim(Graph g){
@@ -365,7 +368,7 @@ void prim(Graph g){
     visited[0] = true;
     
     
-    while (n_ST < VERTICES - 1) {
+    while (n_ST < (VERTICES - 1)) {
         int min = INT_MAX;
         int vtx_i = 0;                  //Visited
         int vtx_j = 0;                  //Un-visited
@@ -402,7 +405,9 @@ void prim(Graph g){
 ```
 
 ## 📊 Kruskal
-Sort all edges by weight in incrementing order. Add sorted edges sequentially so that they don't create a cycle within the MST.
+1. Sort all edges by weight in incrementing order
+2. Add sorted edges sequentially so that they don't create a cycle within the MST
+3. Loop until `n_ST = (VERTICES - 1)`
 
 ```c++
 void kruskalAlgorithm(Graph g) {
