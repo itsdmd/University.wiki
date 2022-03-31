@@ -16,7 +16,7 @@ Initialize a new node
 template <typename T>
 NODE* createNode(T key) {
     NODE* pNew = new NODE();
-    pNew->data = inp;
+    pNew->key = key;
     pNew->pNext = NULL;
     return pNew;
 }
