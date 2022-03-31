@@ -328,7 +328,7 @@ void mergeSort(T a[], int n, int l, int r) {
 }
 ```
 
-# 🌐 Minimum Spanning Tree
+# ✡️ Graph
 
 ## 🧱 Structs
 ```c++
@@ -344,6 +344,45 @@ struct Graph {
 struct Edge {
     int x, y, w;
 };
+```
+
+## 🔢 Calculation
+```c++
+int totalWeight(Edge e[], int n) {
+    int totalWeight = 0;
+    
+    for (int i = 0; i < n; i++) {
+        totalWeight += e[i].w;
+    }
+    
+    return totalWeight;
+}
+
+
+int totalEdges(Edge e[], int n) {
+    #define N n
+    
+    int edges = 0;
+    bool counted[N][N];
+    
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            counted[i][j] = false;
+        }
+    }
+    
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            if (e[i].w != 0 && !counted[i][j] && e[i].x == e[j].x && e[i].y == e[j].y) {
+                edges++;
+                counted[i][j] = true;
+                counted[j][i] = true;
+            }
+        }
+    }
+    
+    return edges;
+}
 ```
 
 ## 🔎 Prim
