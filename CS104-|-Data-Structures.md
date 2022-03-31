@@ -128,7 +128,7 @@ NODE* findNode(NODE *pRoot, T key) {
 
 ## 🌲 Tree
 
-### 🔄 Rotate
+### 🔃 Rotate
 ```c++
 void rotateLeft(NODE* &pivot) {
 	NODE *target = pivot->pRight;
@@ -173,13 +173,13 @@ void NLR(NODE* pRoot) {
 - **Quicksort**: &emsp;&emsp;&emsp;&emsp; 0.001728
 - **Merge Sort**: &emsp;&emsp;&emsp;&nbsp; 0.001638
 
-## 🔄🔄 Interchange sort
-Compare 2 neighbouring elements and swap them if needed.
+## 🔁🔁 Exchange sort
+Compare 2 neighboring elements and swap them if needed.
 ```c++
 template <typename T>
-void interchangeSort(T a[], int n) {
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = i + 1; j < n; j++) {
+void exchangeSort(T a[], int n) {
+    for (int i = 0; i < (n - 1); i++) {
+        for (int j = (i + 1); j < n; j++) {
             if (a[i] > a[j]) {
                 swap(a[i], a[j]);
             }
@@ -188,8 +188,8 @@ void interchangeSort(T a[], int n) {
 }
 ```
 
-## 🔛🔄 Selection sort
-Find the smallest element in partition and swap them in front.
+## ⏩🔁 Selection sort
+Find the smallest element in sub-partition and swap them in front.
 
 [Visualized](https://upload.wikimedia.org/wikipedia/commons/9/94/Selection-Sort-Animation.gif).
 
