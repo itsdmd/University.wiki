@@ -14,7 +14,7 @@ struct NODE {
 Initialize a new node
 ```c++
 template <typename T>
-NODE* createNode(T inp) {
+NODE* createNode(T key) {
     NODE* pNew = new NODE();
     pNew->data = inp;
     pNew->pNext = NULL;
