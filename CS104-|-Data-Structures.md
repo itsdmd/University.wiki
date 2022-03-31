@@ -353,7 +353,7 @@ struct Edge {
 4. Loop until `n_ST = (VERTICES - 1)`
 
 ```c++
-void prim(Graph g){
+void prim(Graph g) {
     #define VERTICES g.NumOfVertex
     
     int n_ST = 0;
