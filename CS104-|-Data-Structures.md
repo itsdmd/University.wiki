@@ -48,6 +48,7 @@ void delNodeAfter(NODE* &pTarget) {
 ```
 
 ---
+---
 
 # 🌱 Binary Search Tree
 
@@ -160,6 +161,7 @@ void NLR(NODE* pRoot) {
 }
 ```
 
+---
 ---
 
 # 📊 Sort algorithms
@@ -328,6 +330,9 @@ void mergeSort(T a[], int n, int l, int r) {
     merger(a, n, l, m, r);
 }
 ```
+
+---
+---
 
 # ✡️ Graph
 
