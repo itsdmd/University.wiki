@@ -242,7 +242,7 @@ void heapSort(T a[], int n) {
 ```
 
 ## 📍🔛 Quicksort
-Pick a pivot (first or last of partition) and shift it until its neighbouring elements satisfied sorting condition. Repeat for sub-partitions until they have 1 element.
+Pick a pivot (first or last of partition) and shift it until its neighbouring elements satisfied sorting condition. Repeat for sub-partitions until each s-p have 2 (or 3) elements.
 
 [Visualized](https://en.wikipedia.org/wiki/File:Quicksort-diagram.svg) for tail pivot.
 
