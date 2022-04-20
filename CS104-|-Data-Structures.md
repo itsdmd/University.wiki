@@ -263,7 +263,7 @@ int qsPartition(T arr[], int start, int end)
  
     // Giving pivot element its correct position
     int pivotIndex = start + count;
-    swap1(arr[pivotIndex], arr[start]);
+    swap(arr[pivotIndex], arr[start]);
  
     // Sorting left and right parts of the pivot element
     int i = start, j = end;
@@ -278,7 +278,7 @@ int qsPartition(T arr[], int start, int end)
         }
         
         if (i < pivotIndex && j > pivotIndex) {
-            swap1(arr[i++], arr[j--]);
+            swap(arr[i++], arr[j--]);
         }
     }
     
