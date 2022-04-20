@@ -468,7 +468,7 @@ void prim(Graph g) {
 3. Loop until `n_ST = (VERTICES - 1)`
 
 ```c++
-void kruskalAlgorithm(Graph g) {
+void kruskal(Graph g) {
     #define VERTICES g.NumOfVertex
     
     int n_ST = 0;
