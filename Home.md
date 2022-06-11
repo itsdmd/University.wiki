@@ -63,7 +63,7 @@
 * **Variable:** describes what it's used for, and why it needs to be global if any.
 
 ## 📏 Format
-### 1. Indentation
+### ⇰ Indentation
 * Use 4-space wide tab indent for source file and 2-space indent for header.
 * Access specifier should be at the same indent level with class declaration.
 * Multi-line declaration (eg. variables of same type, functions' parameters) should be horizontally aligned with the first member (might use whitespace if needed).
@@ -74,7 +74,7 @@ void function(int const &i1,
 }
 ```
 
-### 2. Spacing
+### ⇔ Spacing
 * **Space between:**
   * closing parenthesis and open curly bracket.
   * operands and operators.
