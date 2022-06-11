@@ -55,11 +55,12 @@
 
 ## 📝 Comment
 * **File:** broadly describe the contents of the file.
+* **Include:** list of namespace that being used from a non-apparant libraries and elaborate on its usage if needed.
 * **Class:** describes what it is and how it should be used.
 * **Function:** ditto, but be more explanatory for complex functions.
   * _Exceptions:_ Constructor, destructor and straightforward operator overload.
 * **Member data:** describes the purpose, and describes the existence and meaning of sentinel values (eg. `nullptr` or `-1`) when they are not obvious.
-* **Variable:** describes it's used for, and why it needs to be global if any.
+* **Variable:** describes what it's used for, and why it needs to be global if any.
 
 ## 📏 Format
 ### 1. Indentation
@@ -111,36 +112,42 @@ void function(int const &i1,
 * The open curly brace is always on the end of the last line of the function declaration.
 * The close curly brace is either on the last line by itself or on the same line as the open curly brace.
 
+## 📌 Example
 ```cpp
 #ifndef CALCULATOR_H
 #define CALCULATOR_H
 
-#include <time.h>
+#include <math.h>        // std::pow, std::sqrt (take square root)
 
 #include <string>
 #include <vector>
 
 
 using std::string;
+using std::sqrt;
+using std::pow;
 using std::vector;
 
 
 
+// Contains user-defined arithmetic operations
 template <class T>
 class Calculator {
 private:
-  T data = 0;
+  T m_data = 0;
 
 public:
   T& calculate(const T* &this, const T* &that);
 };
 
+// A collection of multiple Calculator objects for complex arithmetic equation calculation
 class Calculators {
 private:
   vector<Calculators> m_calcs;
 };
 
 
+// Formats the output and print it to the terminal
 class DisplayUnit {
 private:
   string m_msg = "";
@@ -148,12 +155,13 @@ private:
 
 
 
+// A special operation to retrieve a number to use for seeding
 template <class T>
-T& calculate(T const &this, T const &that) {
-  T res = (this + (this * that));
+T& preSeedOperation(T const &inp1, T const &inp2) {
+  T res = sqrt(inp1 + pow(this->m_dat, inp2));
 
   if (((res == 0) || (res == 7)) && (res < 20)) {
-    return 0;
+    return -1;
     
     
   return res;
