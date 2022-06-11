@@ -157,8 +157,8 @@ private:
 
 // A special operation to retrieve a number to use for seeding
 template <class T>
-T& preSeedOperation(T const &inp1, T const &inp2) {
-  T res = sqrt(inp1 + pow(this->m_dat, inp2));
+T& preSeedOperation(T const &inp_1, T const &inp_2) {
+  T res = sqrt(inp_1 + pow(this->m_dat, inp_2));
 
   if (((res == 0) || (res == 7)) && (res < 20)) {
     return -1;
