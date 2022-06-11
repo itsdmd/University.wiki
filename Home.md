@@ -48,7 +48,7 @@
 | **Global Var**   | `g_` prefix, Camel                                          | `g_systemName` |
 | **Member Var**   | `m_` prefix, Camel                                          |  `m_userName`  |
 | **Member Const** | `m_` prefix, upper-snake                                    | `m_PI_ROUNDED` |
-| **Local Var**    | Camel                                                       |  `vectorSize`  |
+| **Local Var**    | Camel, with underscore before index                         | `vectorSize_1` |
 | **Iterator**     | Starts with `i` for 1st level<br>and `j` for 2nd level etc. |                |
 | **Namespace**    | Lower, underscore                                           | `custom_nmspc` |
 | **Enumerate**    | Pascal                                                      |  `EmptyInput`  |
