@@ -11,7 +11,9 @@
 ***
 
 # 📐 Personal convention
-🛈 Will be fully implemented from 12-Jun-2022
+> 🛈 _Will be fully implemented from 12-Jun-2022_
+
+#### Below is a human-friendly summary. For full-fledged formatting style, check out my [.clang-format](https://github.com/itsdmd/Dotfiles/blob/ff5dcf62ed3bc0beee58490c7530838d94f1b1f1/vs-code/.vscode/.clang-format) file.
 
 ## 📃 Header
 * Use `#ifndef` guard.
@@ -34,7 +36,7 @@
 * Use a struct only for passive objects that **carry data**; everything else is a class.
 
 ## 🦾 Function
-* Prefer using return values rather than output parameters (eg. `convert(int const in; int &out)`).
+* Prefer using return values rather than output parameters (eg. `convert(int const in, int &out)`).
 * If output parameters are used, they must appear after (their respective) input parameters.
 * Input parameters should be passed-by-reference and a constant.
 
