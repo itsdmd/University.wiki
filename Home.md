@@ -63,6 +63,13 @@
 * **Variable:** describes what it's used for, and why it needs to be global if any.
 
 ## 📏 Format
+
+### 🛈 **Region vs. Group**
+* **Region**: A collection of subject-related functions
+  * _Example_: a class' functions
+* **Group**: A collection of functionality-related functions
+  * _Example_: a class' calculation-related functions
+
 ### ⇰ Indentation
 * Use 4-space wide tab indent for source file and 2-space indent for header.
 * Access specifier should be at the same indent level with class declaration.
