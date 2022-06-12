@@ -13,7 +13,7 @@
 # 📐 Personal convention
 > 🛈 _Will be fully implemented from 12-Jun-2022_
 
-#### Below is a human-friendly summary. For full-fledged formatting style, check out my [.clang-format](https://github.com/itsdmd/Dotfiles/blob/ff5dcf62ed3bc0beee58490c7530838d94f1b1f1/vs-code/.vscode/.clang-format) file.
+**Below is a human-friendly summary. For full-fledged formatting style, check out my [.clang-format](https://github.com/itsdmd/Dotfiles/blob/ff5dcf62ed3bc0beee58490c7530838d94f1b1f1/vs-code/.vscode/.clang-format) file.**
 
 ## 📃 Header
 * Use `#ifndef` guard.
