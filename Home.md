@@ -10,7 +10,7 @@
 
 ***
 
-# 📐 Personal convention
+# 📐 Personal C++ convention
 > 🛈 _Will be fully implemented from 12-Jun-2022_
 
 **Below is a human-friendly summary. Full-fledged formatting style: [.clang-format](https://gist.github.com/itsdmd/e43b8cdcf39a97f2905107e1849dcef4).**
