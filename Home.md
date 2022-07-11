@@ -98,7 +98,8 @@ void function(int const &i1,
   * type and pointer's asterisk.
   * pass-by-reference symbol `&` and variable name.
 
-* **Blank line:**
+* **~Blank line~:**
+  > 🛈 _Deprecated_
   * Single:
     * Include guard.
     * `#include` group.
